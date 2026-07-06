@@ -1,0 +1,47 @@
+BÀI KIỂM TRA THỰC HÀNH: AI-ASSISTED SYSTEM DESIGN
+Chủ đề chọn: Hệ thống Quản lý Chuỗi Phòng hát Karaoke (Karaoke Booking & POS)
+
+PROMPT 01 - Thiết lập vai trò, bối cảnh và phạm vi hệ thống
+Đóng vai IT Consultant & Senior System Analyst có kinh nghiệm thiết kế hệ thống SaaS cho lĩnh vực dịch vụ giải trí, nhà hàng và POS. Hãy giúp tôi xây dựng bối cảnh dự án cho hệ thống Quản lý Chuỗi Phòng hát Karaoke (Karaoke Booking & POS). Hệ thống phải có ít nhất 3 phân hệ cốt lõi và ít nhất 3 actors. Hãy đề xuất phạm vi, mục tiêu nghiệp vụ, các module chính, actors chính và các giả định ban đầu. Trình bày bằng tiếng Việt, theo phong cách tài liệu SRS.
+
+PROMPT 02 - Phân tích actors, module và business flow
+Dựa trên bối cảnh đã chọn, hãy phân tích sâu hơn hệ thống Karaoke Booking & POS. Yêu cầu trả về: danh sách actors, quyền hạn của từng actor, ít nhất 5 module chính, business flow tổng quan từ lúc khách đặt phòng đến lúc thanh toán và kết thúc phiên hát. Đảm bảo hệ thống có Customer, Receptionist, Branch Manager, Service Staff và Payment Gateway.
+
+PROMPT 03 - Sinh yêu cầu chức năng theo mã FR
+Hãy chuyển các module đã xác định thành danh sách Functional Requirements có mã FR. Các nhóm bắt buộc gồm: Quản lý đặt phòng, Quản lý phòng hát, POS gọi món/dịch vụ, Thanh toán hóa đơn, Quản lý chi nhánh/báo cáo. Mỗi yêu cầu cần có mô tả ngắn, actor liên quan và mức ưu tiên MoSCoW.
+
+PROMPT 04 - Sinh yêu cầu phi chức năng theo mã NFR
+Đóng vai Software Requirement Engineer. Hãy bổ sung Non-Functional Requirements cho hệ thống Karaoke Booking & POS, gồm Security, Performance, Availability, Usability, Scalability và Auditability. Mỗi NFR phải có mã, mô tả và tiêu chí kiểm chứng.
+
+PROMPT 05 - Sinh User Stories và Acceptance Criteria
+Dựa trên actor và functional requirements, hãy viết User Stories theo format: As a [actor], I want to [goal], so that [benefit]. Mỗi user story cần có Acceptance Criteria ngắn gọn. Tập trung vào Customer, Receptionist, Service Staff và Branch Manager.
+
+PROMPT 06 - Sinh Use Case tổng quan và Use Case chi tiết
+Hãy tạo Use Case tổng quan cho hệ thống Karaoke Booking & POS. Sau đó viết Use Case chi tiết cho các use case quan trọng: đặt phòng, check-in phòng, gọi món dịch vụ, thanh toán hóa đơn, xem báo cáo chi nhánh. Mỗi use case cần có Actor, Preconditions, Main Flow, Alternative Flow và Postconditions.
+
+PROMPT 07 - Sinh Mermaid Use Case Diagram
+Hãy sinh Mermaid code cho Use Case Diagram thể hiện rõ các actor Customer, Receptionist, Service Staff, Branch Manager, Payment Gateway và các use case chính của hệ thống. Sơ đồ phải có system boundary tên là Karaoke Booking & POS System.
+
+PROMPT 08 - Review sơ đồ Use Case và bổ sung actor bị thiếu
+Sơ đồ Use Case đang thiếu vai trò Service Staff trong nghiệp vụ gọi món và phục vụ phòng. Hãy chỉnh lại Mermaid Use Case Diagram để Service Staff có liên kết với các use case: nhận yêu cầu dịch vụ, cập nhật trạng thái phục vụ và xem danh sách order cần xử lý.
+
+PROMPT 09 - Phân tích thực thể và sinh ERD
+Hãy bóc tách các thực thể dữ liệu cốt lõi của hệ thống Karaoke Booking & POS. Yêu cầu có các bảng: User, Role, Customer, Branch, Room, RoomType, Booking, RoomSession, MenuItem, ServiceOrder, ServiceOrderItem, Invoice, Payment, Promotion. Nêu rõ khóa chính, khóa ngoại và mối quan hệ 1-N hoặc N-N.
+
+PROMPT 10 - Sinh Mermaid ERD và kiểm tra quan hệ
+Hãy sinh Mermaid ERD cho các entity đã chốt. Kiểm tra kỹ quan hệ: một Branch có nhiều Room, một Customer có nhiều Booking, một Booking có một RoomSession, một RoomSession có nhiều ServiceOrder, một Invoice có nhiều Payment. Nếu cần quan hệ N-N thì dùng bảng trung gian.
+
+PROMPT 11 - Làm sâu logic nghiệp vụ đặt phòng và trạng thái
+Hãy bổ sung business rules cho Booking và RoomSession. Yêu cầu có các trạng thái Booking: PENDING, CONFIRMED, CHECKED_IN, CANCELLED, COMPLETED. Trạng thái Room: AVAILABLE, RESERVED, OCCUPIED, CLEANING, MAINTENANCE. Giải thích khi nào được chuyển trạng thái và rủi ro nếu không quản lý trạng thái rõ ràng.
+
+PROMPT 12 - Sinh kiến trúc tổng quan và mô hình triển khai
+Hãy đề xuất kiến trúc tổng quan cho hệ thống dưới dạng client-server: Customer Mobile App, Staff Web/POS App, API Gateway, Booking Service, POS Service, Payment Service, Notification Service, Reporting Service, Database và Payment Gateway. Giải thích vì sao kiến trúc này dễ mở rộng cho chuỗi nhiều chi nhánh.
+
+PROMPT 13 - Review tài liệu SRS theo rubric chấm điểm
+Đóng vai Lead Requirement Engineer. Hãy review tài liệu SRS vừa tạo xem đã đủ: actors, tối thiểu 3 module, functional requirements, non-functional requirements, user stories, use case, use case diagram, ERD, architecture, business rules chưa. Nếu thiếu phần nào hãy bổ sung, nếu câu nào mơ hồ hãy viết rõ hơn.
+
+PROMPT 14 - Yêu cầu render sơ đồ Mermaid thành ảnh
+Dựa trên Mermaid Use Case Diagram và Mermaid ERD đã sinh, hãy render các sơ đồ thành hình ảnh PNG để chèn vào tài liệu SRS. Nếu công cụ không hỗ trợ render trực tiếp, hãy xuất Mermaid code đầy đủ và mô tả rằng sơ đồ phải được render thành hình ảnh trong file DOCX/PDF nộp bài.
+
+PROMPT 15 - Format tài liệu nộp bài
+Hãy tổng hợp toàn bộ kết quả thành tài liệu Software Requirements Specification. Không để các câu rác như 'Here is your document'. Tài liệu cần có bố cục khoa học, bảng biểu rõ ràng, sơ đồ đã render thành hình ảnh, dùng tiếng Việt trang trọng, phù hợp để nộp bài kiểm tra thực hành AI-Assisted System Design.
